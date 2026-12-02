@@ -61,6 +61,10 @@ dotnet test
 
 When running in development mode, Swagger UI is available at `https://localhost:7231/swagger`
 
+The API applies a shared fixed-window rate limit of 100 requests per minute per
+running instance, across all clients and endpoints. Requests over the limit
+receive HTTP 429 immediately. Separate instances maintain separate limits.
+
 ## Technology Stack
 
 - ASP.NET Core 9.0
